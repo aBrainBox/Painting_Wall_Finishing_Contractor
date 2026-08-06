@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery | Paintora</title>
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 1. Gallery Hero */
+    .gal-hero {
+      padding: 150px 0 5rem;
+      text-align: center;
+      background: var(--bg-alt);
+    }
+
+    /* 2. Category Filter (Sticky) */
+    .gal-filter {
+      position: sticky;
+      top: 80px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    body.dark-mode .gal-filter {
+      background: rgba(11, 15, 25, 0.8);
+    }
+
+    .gal-btn {
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .gal-btn.active,
+    .gal-btn:hover {
+      background: var(--text-main);
+      color: var(--bg-color);
+    }
+
+    /* 3. True Masonry Grid */
+    .gal-masonry {
+      columns: 3;
+      column-gap: 1.5rem;
+      padding: 4rem 0;
+    }
+
+    @media(max-width: 992px) {
+      .gal-masonry {
+        columns: 2;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .gal-masonry {
+        columns: 1;
+      }
+    }
+
+    .gal-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gal-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay {
+      opacity: 1;
+    }
+
+    .gal-overlay i {
+      color: #fff;
+      font-size: 2rem;
+      transform: scale(0.5);
+      transition: transform 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay i {
+      transform: scale(1);
+    }
+
+    /* 4. Video Tour */
+    .video-tour {
+      background: #0b0f19;
+      padding: 6rem 0;
+      color: #fff;
+      text-align: center;
+    }
+
+    .vid-wrapper {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .vid-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://loremflickr.com/1920/1080/interior,video?lock=610') center/cover;
+      filter: brightness(0.6);
+    }
+
+    .vid-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: var(--brand-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .vid-play:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* 5. Minimal CTA */
+    .gal-cta {
+      padding: 6rem 0;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner"><a href="index.html" class="brand"><img src="assets/images/paintora_logo.svg"
+          alt="Logo" class="brand-logo"><span class="brand-name">Paintora</span></a>
+      <nav class="nav-links"><a href="index.html">Home</a><a href="home2.html">Home 2</a><a
+          href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html"
+          class="active">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></nav>
+      <div class="header-actions"><button class="icon-btn theme-toggle"><i class="fas fa-moon"></i></button><button
+          class="icon-btn rtl-toggle"><i class="fas fa-left-right"></i></button><a href="signup.html" class="btn btn-primary ripple">Signup</a><button class="mobile-toggle"><i class="fas fa-bars"></i></button></div></div></header>
+
+  <!-- 1. Hero -->
+  <section class="gal-hero">
+    <div class="container animate-on-scroll fade-up">
+      <h1 class="hero-heading">Visual Inspiration</h1>
+      <p class="text-muted" style="max-width:600px; margin: 1rem auto 0;">Explore our diverse portfolio of luxury
+        painting and finishing projects.</p>
+    </div>
+  </section>
+
+  <!-- 2. Filter -->
+  <div class="gal-filter">
+    <button class="gal-btn active">All</button>
+    <button class="gal-btn">Interior</button>
+    <button class="gal-btn">Exterior</button>
+    <button class="gal-btn">Textures</button>
+  </div>
+
+  <!-- 3. Masonry Grid -->
+  <section class="container">
+    <div class="gal-masonry">
+      <div class="gal-item animate-on-scroll zoom-in"><img
+          src="https://images.pexels.com/photos/37239022/pexels-photo-37239022.jpeg" lock=601" alt="Gal">
+        <div class="gal-overlay"><i class="fas fa-search"></i></div>
+      </div>
+      <div class="gal-item animate-on-scroll zoom-in d-100"><img
+          src="https://images.pexels.com/photos/37172472/pexels-photo-37172472.jpeg" alt="Gal">
+        <div class="gal-overlay"><i class="fas fa-search"></i></div>
+      </div>
+      <div class="gal-item animate-on-scroll zoom-in d-200"><img
+          src="https://images.pexels.com/photos/260046/pexels-photo-260046.jpeg" alt="Gal">
+        <div class="gal-overlay"><i class="fas fa-search"></i></div>
+      </div>
+      <div class="gal-item animate-on-scroll zoom-in"><img
+          src="https://images.pexels.com/photos/28456460/pexels-photo-28456460.jpeg" alt="Gal">
+        <div class="gal-overlay"><i class="fas fa-search"></i></div>
+      </div>
+
+      <div class="gal-item animate-on-scroll zoom-in d-200"><img src="https://loremflickr.com/600/400/paint?lock=606"
+          alt="Gal">
+        <div class="gal-overlay"><i class="fas fa-search"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Video Tour -->
+  <section class="video-tour">
+    <div class="container">
+      <h2 class="section-heading animate-on-scroll split-text">Behind the Brush</h2>
+      <p style="opacity:0.8; margin-top:1rem;">Watch our master painters in action.</p>
+      <div class="vid-wrapper animate-on-scroll fade-up">
+        <div class="vid-bg"></div>
+        <div class="vid-play"><i class="fas fa-play"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Minimal CTA -->
+  <section class="gal-cta container animate-on-scroll fade-up">
+    <h2 class="section-heading">Inspired?</h2>
+    <p class="text-muted" style="margin: 1.5rem 0 2rem;">Let's discuss how we can bring this level of quality to your
+      space.</p>
+    <a href="contact.html" class="btn btn-primary ripple">Contact Us</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="premium-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 1.5rem;">
+          <img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo">
+          <span class="brand-name">Paintora</span>
+        </a>
+        <p class="footer-text">The premier luxury painting and wall finishing contractor, dedicated to absolute perfection and client satisfaction.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-houzz"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Interior Painting</a></li>
+          <li><a href="services.html">Exterior Painting</a></li>
+          <li><a href="services.html">Commercial</a></li>
+          <li><a href="services.html">Faux Finishes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Newsletter</h4>
+        <p class="footer-text" style="font-size:0.875rem;">Get design inspiration and maintenance tips.</p>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Email Address">
+          <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>&copy; 2026 Paintora Luxury Contractors. All rights reserved.</span>
+        <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;"
+          style="color:var(--text-muted); font-size:1.25rem; transition:var(--transition-smooth);"
+          onmouseover="this.style.color='var(--primary-color)'" onmouseout="this.style.color='var(--text-muted)'"
+          title="Back to Top">
+          <i class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top icon-btn"
+    style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i
+      class="fas fa-arrow-up"></i></button>
+  <style>
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

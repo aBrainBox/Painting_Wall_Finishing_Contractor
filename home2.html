@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paintora | Masterful Finishes</title>
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 1. Immersive Hero with SVG Mask */
+    .hero-immersive {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: #0b0f19;
+    }
+
+    .hero-immersive-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      /* Using a CSS mask to reveal the image */
+      mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50"/></svg>');
+      mask-size: 0%;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      animation: maskReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards 0.5s;
+    }
+
+    .hero-immersive-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+
+    @keyframes maskReveal {
+      0% {
+        mask-size: 0%;
+      }
+
+      100% {
+        mask-size: 300%;
+      }
+    }
+
+    .hero-immersive-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+
+    /* 2. Hover-Expand Accordion Services */
+    .expand-grid {
+      display: flex;
+      height: 500px;
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+
+    .expand-item {
+      flex: 1;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+
+    .expand-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.4s;
+      filter: brightness(0.5);
+    }
+
+    .expand-item:hover {
+      flex: 4;
+    }
+
+    .expand-item:hover img {
+      filter: brightness(0.8);
+    }
+
+    .expand-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 2rem;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .expand-desc {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s;
+      opacity: 0;
+    }
+
+    .expand-item:hover .expand-desc {
+      max-height: 100px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+
+    @media(max-width: 768px) {
+      .expand-grid {
+        flex-direction: column;
+        height: 800px;
+      }
+    }
+
+    /* 3. Circular Progress Rings */
+    .rings-section {
+      background: var(--card-bg);
+    }
+
+    .rings-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-circle-bg {
+      fill: none;
+      stroke: var(--border-color);
+      stroke-width: 8;
+    }
+
+    .ring-circle-fill {
+      fill: none;
+      stroke: var(--accent-color);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 2s ease-out;
+    }
+
+    .ring-wrap.is-visible .ring-circle-fill {
+      stroke-dashoffset: 0;
+      /* JS will set specific offset */
+    }
+
+    .ring-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-hero);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* 4. Sticky Vertical Timeline */
+    .timeline-container {
+      display: flex;
+      gap: 4rem;
+      position: relative;
+      margin-top: 4rem;
+    }
+
+    .timeline-sticky {
+      flex: 1;
+      position: sticky;
+      top: 120px;
+      align-self: flex-start;
+    }
+
+    .timeline-scroll {
+      flex: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      border-left: 2px solid var(--border-color);
+      padding-left: 3rem;
+      position: relative;
+    }
+
+    body.rtl .timeline-scroll {
+      border-left: none;
+      border-right: 2px solid var(--border-color);
+      padding-left: 0;
+      padding-right: 3rem;
+    }
+
+    .tl-node {
+      position: relative;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -3.5rem;
+      top: 0;
+      width: 1rem;
+      height: 1rem;
+      background: var(--primary-color);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--bg-color);
+    }
+
+    body.rtl .tl-dot {
+      left: auto;
+      right: -3.5rem;
+    }
+
+    @media(max-width: 992px) {
+      .timeline-container {
+        flex-direction: column;
+      }
+
+      .timeline-sticky {
+        position: static;
+        margin-bottom: 2rem;
+      }
+    }
+
+    /* 5. Projects Grid (formerly Scroller) */
+    .h-scroll-section {
+      overflow: hidden;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      background: #0b0f19;
+      color: #fff;
+    }
+
+    .h-scroll-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding: 0 var(--section-pad-x);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .h-scroll-card {
+      height: 500px;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    @media(max-width: 1200px) {
+      .h-scroll-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .h-scroll-container {
+        grid-template-columns: 1fr;
+      }
+
+      .h-scroll-card {
+        height: 400px;
+      }
+    }
+
+    .h-scroll-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .h-scroll-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .h-scroll-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+
+    /* 6. Floating Glass CTA */
+    .cta-float-wrapper {
+      position: relative;
+      height: 60vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+
+    /* Animated Gradient Mesh */
+    .mesh-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(at 40% 20%, hsla(228, 100%, 74%, 0.3) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.3) 0px, transparent 50%), radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.3) 0px, transparent 50%);
+      animation: meshAnim 10s infinite alternate;
+    }
+
+    @keyframes meshAnim {
+      0% {
+        filter: hue-rotate(0deg);
+      }
+
+      100% {
+        filter: hue-rotate(45deg);
+      }
+    }
+
+    .float-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 4rem;
+      max-width: 700px;
+      margin: 0 2rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Premium Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/paintora_logo.svg" alt="Paintora Logo" class="brand-logo">
+        <span class="brand-name">Paintora</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a><a href="home2.html" class="active">Home 2</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn rtl-toggle"><i class="fas fa-left-right"></i></button>
+        <a href="signup.html" class="btn btn-primary ripple" style="padding: 0.5rem 1.25rem;">Signup</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Immersive Hero -->
+  <section class="hero-immersive">
+    <div class="hero-immersive-bg">
+      <img src="https://loremflickr.com/1920/1080/modern,mansion?lock=200" alt="Mansion">
+    </div>
+    <div class="hero-immersive-content animate-on-scroll zoom-in d-400">
+      <div
+        style="font-size:1rem; text-transform:uppercase; letter-spacing:4px; margin-bottom:1rem; color:var(--accent-color);">
+        Bespoke Finishes</div>
+      <h1 class="hero-heading" style="color:#fff;">The Art of Living Beautifully.</h1>
+      <p style="font-size:1.25rem; color:rgba(255,255,255,0.8); margin-bottom:2.5rem;">Curated color palettes and
+        flawless execution for properties of distinction.</p>
+      <a href="projects.html" class="btn btn-primary ripple" style="font-size:1.125rem;">Explore Our Work</a>
+    </div>
+  </section>
+
+  <!-- 2. Accordion Services -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center animate-on-scroll fade-up">
+        <h2 class="section-heading">Signature Services</h2>
+      </div>
+      <div class="expand-grid">
+        <div class="expand-item animate-on-scroll fade-left">
+          <img src="https://loremflickr.com/800/1000/livingroom,luxury?lock=201" alt="Interior">
+          <div class="expand-content">
+            <h3 style="color:#fff; margin:0;">Interior Radiance</h3>
+            <div class="expand-desc">Flawless drywall prep and premium coatings that breathe life into your home's inner
+              sanctum.</div>
+          </div>
+        </div>
+        <div class="expand-item animate-on-scroll fade-left d-100">
+          <img src="https://loremflickr.com/800/1000/house,exterior?lock=202" alt="Exterior">
+          <div class="expand-content">
+            <h3 style="color:#fff; margin:0;">Exterior Shield</h3>
+            <div class="expand-desc">Weather-resistant, durable finishes that dramatically enhance curb appeal and
+              protection.</div>
+          </div>
+        </div>
+        <div class="expand-item animate-on-scroll fade-left d-200">
+          <img src="https://loremflickr.com/800/1000/texture,wall?lock=203" alt="Texture">
+          <div class="expand-content">
+            <h3 style="color:#fff; margin:0;">Artisan Textures</h3>
+            <div class="expand-desc">Bespoke faux finishes, Venetian plaster, and custom artistic details for statement
+              spaces.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Circular Progress Rings -->
+  <section class="rings-section section-padding">
+    <div class="container">
+      <div class="text-center animate-on-scroll split-text">
+        <h2 class="section-heading">Excellence by the Numbers</h2>
+      </div>
+      <div class="rings-grid">
+        <div class="text-center animate-on-scroll fade-up">
+          <div class="ring-wrap" data-percent="100">
+            <svg class="ring-svg">
+              <circle class="ring-circle-bg" cx="75" cy="75" r="70" />
+              <circle class="ring-circle-fill" cx="75" cy="75" r="70" style="--dash: 0;" />
+            </svg>
+            <div class="ring-text">100%</div>
+          </div>
+          <h4 style="margin-top:1.5rem;">Client Satisfaction</h4>
+        </div>
+        <div class="text-center animate-on-scroll fade-up d-100">
+          <div class="ring-wrap" data-percent="98">
+            <svg class="ring-svg">
+              <circle class="ring-circle-bg" cx="75" cy="75" r="70" />
+              <circle class="ring-circle-fill" cx="75" cy="75" r="70" style="--dash: 8;" />
+            </svg>
+            <div class="ring-text">98%</div>
+          </div>
+          <h4 style="margin-top:1.5rem;">On-Time Delivery</h4>
+        </div>
+        <div class="text-center animate-on-scroll fade-up d-200">
+          <div class="ring-wrap" data-percent="2500">
+            <svg class="ring-svg">
+              <circle class="ring-circle-bg" cx="75" cy="75" r="70" />
+              <circle class="ring-circle-fill" cx="75" cy="75" r="70" style="--dash: 0;" />
+            </svg>
+            <div class="ring-text">2.5k</div>
+          </div>
+          <h4 style="margin-top:1.5rem;">Projects Completed</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Trigger SVG rings via observer
+    setTimeout(() => {
+      const rings = document.querySelectorAll('.ring-wrap');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const fill = entry.target.querySelector('.ring-circle-fill');
+            const dash = fill.style.getPropertyValue('--dash') || 0;
+            fill.style.strokeDashoffset = (440 * (dash / 100)) || 0; // rough calc for demo
+            obs.unobserve(entry.target);
+          }
+        });
+      });
+      rings.forEach(r => obs.observe(r));
+    }, 1000);
+  </script>
+
+  <!-- 4. Sticky Vertical Timeline Process -->
+  <section class="section-padding">
+    <div class="container timeline-container">
+      <div class="timeline-sticky animate-on-scroll fade-right">
+        <h2 class="section-heading">Our Proven Methodology</h2>
+        <p class="text-muted">A systematic approach ensuring perfection from the first drop of paint to the final
+          walkthrough.</p>
+      </div>
+      <div class="timeline-scroll">
+        <div class="tl-node animate-on-scroll fade-left">
+          <div class="tl-dot"></div>
+          <h3 class="card-heading">1. Discovery & Design</h3>
+          <p class="text-muted">We conduct a thorough site inspection and offer expert color consultation to align with
+            your vision.</p>
+        </div>
+        <div class="tl-node animate-on-scroll fade-left">
+          <div class="tl-dot"></div>
+          <h3 class="card-heading">2. Flawless Preparation</h3>
+          <p class="text-muted">Surfaces are repaired, sanded, and primed. Your furniture and floors are rigorously
+            protected.</p>
+        </div>
+        <div class="tl-node animate-on-scroll fade-left">
+          <div class="tl-dot"></div>
+          <h3 class="card-heading">3. Masterful Execution</h3>
+          <p class="text-muted">Our artisans apply premium coatings using precise techniques, ensuring even coverage and
+            sharp lines.</p>
+        </div>
+        <div class="tl-node animate-on-scroll fade-left">
+          <div class="tl-dot"></div>
+          <h3 class="card-heading">4. Final Polish</h3>
+          <p class="text-muted">A rigorous quality check, followed by meticulous cleanup, leaving your space pristine
+            and transformed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Horizontal Projects Scroller -->
+  <section class="h-scroll-section">
+    <div class="container"
+      style="margin-bottom:2rem; display:flex; justify-content:space-between; align-items:flex-end;">
+      <h2 class="section-heading" style="color:#fff; margin:0;">Featured Works</h2>
+      <a href="projects.html" style="color:var(--accent-color); font-weight:600;">View All <i
+          class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="h-scroll-container animate-on-scroll img-reveal">
+      <div class="h-scroll-card">
+        <img src="https://images.pexels.com/photos/37480040/pexels-photo-37480040.jpeg" alt="Proj 1">
+        <div class="h-scroll-overlay">
+          <h3 style="color:#fff; margin:0;">The Bellevue Estate</h3>
+          <span style="color:rgba(255,255,255,0.7);">Full Exterior Restoration</span>
+        </div>
+      </div>
+      <div class="h-scroll-card">
+        <img src="https://images.pexels.com/photos/32216281/pexels-photo-32216281.png" alt="Proj 2">
+        <div class="h-scroll-overlay">
+          <h3 style="color:#fff; margin:0;">Apex Tech HQ</h3>
+          <span style="color:rgba(255,255,255,0.7);">Commercial Interior</span>
+        </div>
+      </div>
+      <div class="h-scroll-card">
+        <img src="https://images.pexels.com/photos/19879680/pexels-photo-19879680.jpeg" alt="Proj 3">
+        <div class="h-scroll-overlay">
+          <h3 style="color:#fff; margin:0;">Modernist Villa</h3>
+          <span style="color:rgba(255,255,255,0.7);">Custom Wall Textures</span>
+        </div>
+      </div>
+      <div class="h-scroll-card">
+        <img src="https://loremflickr.com/800/1000/kitchen,luxury?lock=207" alt="Proj 4">
+        <div class="h-scroll-overlay">
+          <h3 style="color:#fff; margin:0;">Urban Penthouse</h3>
+          <span style="color:rgba(255,255,255,0.7);">Cabinet Refinishing & Trim</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Floating Glass CTA -->
+  <section class="cta-float-wrapper">
+    <div class="mesh-bg"></div>
+    <div class="float-card glass-card animate-on-scroll zoom-in">
+      <h2 class="section-heading">Begin Your Transformation</h2>
+      <p class="text-muted" style="margin: 1.5rem 0 2rem; font-size:1.125rem;">Partner with Paintora for unparalleled
+        craftsmanship and luxury service.</p>
+      <a href="contact.html" class="btn btn-primary ripple">Request Your Custom Quote</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="premium-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 1.5rem;">
+          <img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo">
+          <span class="brand-name">Paintora</span>
+        </a>
+        <p class="footer-text">The premier luxury painting and wall finishing contractor, dedicated to absolute
+          perfection and client satisfaction.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-houzz"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Interior Painting</a></li>
+          <li><a href="services.html">Exterior Painting</a></li>
+          <li><a href="services.html">Commercial</a></li>
+          <li><a href="services.html">Faux Finishes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Newsletter</h4>
+        <p class="footer-text" style="font-size:0.875rem;">Get design inspiration and maintenance tips.</p>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Email Address">
+          <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 Paintora Luxury Contractors. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top icon-btn"
+    style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i
+      class="fas fa-arrow-up"></i></button>
+  <style>
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | Paintora</title>
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .contact-hero { padding: 150px 0 5rem; text-align: center; background: url('https://loremflickr.com/1920/1080/architecture?lock=900') center/cover; position: relative; color:#fff;}
+    .contact-overlay { position:absolute; inset:0; background: rgba(37,99,235,0.8); }
+    .contact-hero-content { position:relative; z-index:2; }
+
+    .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; }
+    @media(max-width: 992px) { .contact-split { grid-template-columns: 1fr; } }
+    
+    .contact-info { background: var(--card-bg); padding: 4rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-premium); border: 1px solid var(--border-color); height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .ci-item { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .ci-icon { width: 60px; height: 60px; background: rgba(37,99,235,0.1); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    
+    .contact-form-wrap { background: var(--bg-color); padding: 4rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-premium); border: 1px solid var(--border-color); }
+    .c-form .form-group { margin-bottom: 1.5rem; }
+    .c-form input, .c-form select, .c-form textarea { width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--text-main); font-family: var(--font-body); outline: none; transition: var(--transition-smooth); }
+    .c-form input:focus, .c-form select:focus, .c-form textarea:focus { border-color: var(--primary-color); background: var(--bg-color); }
+    .c-form textarea { height: 150px; resize: none; }
+    .form-row { display: flex; gap: 1.5rem; }
+    .form-row .form-group { flex: 1; }
+    @media(max-width: 600px) { 
+      .form-row { flex-direction: column; gap: 0; }
+      .contact-info, .contact-form-wrap { padding: 2rem; }
+    }
+    
+    .error-text { color: #ef4444; font-size: 0.875rem; display: none; margin-top: 0.5rem; }
+    #success-message { display: none; background: #dcfce7; color: #166534; padding: 1rem; border-radius: var(--radius-sm); text-align: center; margin-bottom: 1.5rem; border: 1px solid #bbf7d0; font-weight: 600; }
+    
+    .map-section { margin-top: 6rem; line-height: 0; }
+    .map-section iframe { width: 100%; height: 500px; border: none; filter: grayscale(100%) contrast(1.2); }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a href="index.html" class="brand"><img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo"><span class="brand-name">Paintora</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="home2.html">Home 2</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html" class="active">Contact</a></nav><div class="header-actions"><button class="icon-btn theme-toggle"><i class="fas fa-moon"></i></button><button class="icon-btn rtl-toggle"><i class="fas fa-left-right"></i></button><a href="signup.html" class="btn btn-primary ripple">Signup</a><button class="mobile-toggle"><i class="fas fa-bars"></i></button></div></div></header>
+
+  <!-- 1. Hero -->
+  <section class="contact-hero">
+    <div class="contact-overlay"></div>
+    <div class="container contact-hero-content animate-on-scroll fade-up">
+      <h1 class="hero-heading">Let's Connect</h1>
+    </div>
+  </section>
+
+  <!-- 2. Split Content -->
+  <section class="container contact-split">
+    <div class="contact-info animate-on-scroll fade-right">
+      <h2 class="section-heading" style="margin-bottom:3rem;">Contact Information</h2>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4 style="margin-bottom:0.5rem;">Headquarters</h4><p class="text-muted">123 Luxury Ave, Suite 400<br>New York, NY 10001</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+        <div><h4 style="margin-bottom:0.5rem;">Direct Line</h4><p class="text-muted">+1 (800) 555-0199</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+        <div><h4 style="margin-bottom:0.5rem;">Email Us</h4><p class="text-muted">consult@paintora.com</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-clock"></i></div>
+        <div><h4 style="margin-bottom:0.5rem;">Business Hours</h4><p class="text-muted">Mon-Fri: 8AM - 6PM<br>Sat: 9AM - 2PM</p></div>
+      </div>
+      
+      <div style="margin-top: 3rem;">
+        <h4 style="margin-bottom: 1.5rem;">Follow Our Work</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-form-wrap animate-on-scroll fade-left">
+      <h2 class="section-heading" style="margin-bottom:2rem;">Request a Bid</h2>
+      <div id="success-message"><i class="fas fa-check-circle"></i> Thank you! Your request has been received.</div>
+      <form class="c-form" id="quoteForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="fname" placeholder="Full Name" required>
+            <div class="error-text" id="fnameError">Name is required.</div>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="fphone" placeholder="Phone Number" required pattern="[0-9+\-\s]+">
+            <div class="error-text" id="fphoneError">Valid phone required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="email" id="femail" placeholder="Email Address" required>
+          <div class="error-text" id="femailError">Valid email required.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <select id="fservice" required>
+              <option value="">Select Service</option>
+              <option value="interior">Interior Painting</option>
+              <option value="exterior">Exterior Painting</option>
+              <option value="texture">Custom Texture</option>
+            </select>
+            <div class="error-text" id="fserviceError">Select a service.</div>
+          </div>
+          <div class="form-group">
+            <select id="fproperty" required>
+              <option value="">Property Type</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+            </select>
+            <div class="error-text" id="fpropertyError">Select property type.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="fmessage" placeholder="Tell us about your project..." required></textarea>
+          <div class="error-text" id="fmessageError">Message cannot be empty.</div>
+        </div>
+        <button type="submit" class="btn btn-primary ripple" style="width:100%;">Submit Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. Map -->
+  <section class="map-section animate-on-scroll blur-reveal">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1683050411132!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer class="premium-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 1.5rem;">
+          <img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo">
+          <span class="brand-name">Paintora</span>
+        </a>
+        <p class="footer-text">The premier luxury painting and wall finishing contractor, dedicated to absolute perfection and client satisfaction.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-houzz"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Interior Painting</a></li>
+          <li><a href="services.html">Exterior Painting</a></li>
+          <li><a href="services.html">Commercial</a></li>
+          <li><a href="services.html">Faux Finishes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Newsletter</h4>
+        <p class="footer-text" style="font-size:0.875rem;">Get design inspiration and maintenance tips.</p>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Email Address">
+          <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>&copy; 2026 Paintora Luxury Contractors. All rights reserved.</span>
+        <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;"
+          style="color:var(--text-muted); font-size:1.25rem; transition:var(--transition-smooth);"
+          onmouseover="this.style.color='var(--primary-color)'" onmouseout="this.style.color='var(--text-muted)'"
+          title="Back to Top">
+          <i class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top icon-btn" style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i class="fas fa-arrow-up"></i></button>
+  <style>
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+      const fields = ['fname', 'fphone', 'femail', 'fservice', 'fproperty', 'fmessage'];
+      fields.forEach(field => {
+        const el = document.getElementById(field);
+        const err = document.getElementById(field + 'Error');
+        if(!el.checkValidity() || el.value.trim() === '') {
+          isValid = false;
+          el.style.borderColor = '#ef4444';
+          err.style.display = 'block';
+        } else {
+          el.style.borderColor = 'var(--border-color)';
+          err.style.display = 'none';
+        }
+      });
+      if(isValid) {
+        form.style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

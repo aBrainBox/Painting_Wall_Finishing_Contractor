@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>FAQ | Paintora</title>
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 1. Hero & Search */
+    .faq-hero { padding: 150px 0 5rem; text-align: center; background: var(--bg-alt); }
+    .search-bar { max-width: 600px; margin: 2rem auto 0; position: relative; }
+    .search-bar input { width: 100%; padding: 1.25rem 3rem 1.25rem 1.5rem; border-radius: 50px; border: 1px solid var(--border-color); font-size: 1.125rem; background: var(--bg-color); color: var(--text-main); outline: none; transition: var(--transition-smooth); box-shadow: var(--shadow-premium); }
+    .search-bar input:focus { border-color: var(--primary-color); }
+    body.rtl .search-bar input { padding: 1.25rem 1.5rem 1.25rem 3rem; }
+    .search-icon { position: absolute; right: 1.5rem; top: 1.25rem; font-size: 1.25rem; color: var(--text-muted); }
+    body.rtl .search-icon { right: auto; left: 1.5rem; }
+
+    /* 2. Interactive Accordion */
+    .faq-container { max-width: 800px; margin: 4rem auto; }
+    .faq-item { background: var(--card-bg); border-radius: var(--radius-md); margin-bottom: 1rem; border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow-premium); }
+    .faq-head { padding: 1.5rem 2rem; font-family: var(--font-heading); font-weight: 600; font-size: 1.125rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-muted); background: var(--bg-alt); }
+    .faq-item.active .faq-body { max-height: 300px; padding: 1.5rem 2rem; }
+    .faq-item.active .faq-head i { transform: rotate(180deg); color: var(--accent-color); }
+    .faq-head i { transition: transform 0.3s; }
+
+    /* 3. Info Cards */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 4rem; }
+    .info-card { text-align: center; padding: 3rem; background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); }
+    .info-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a href="index.html" class="brand"><img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo"><span class="brand-name">Paintora</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="home2.html">Home 2</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></nav><div class="header-actions"><button class="icon-btn theme-toggle"><i class="fas fa-moon"></i></button><button class="icon-btn rtl-toggle"><i class="fas fa-left-right"></i></button><a href="signup.html" class="btn btn-primary ripple">Signup</a><button class="mobile-toggle"><i class="fas fa-bars"></i></button></div></div></header>
+
+  <!-- 1. Hero -->
+  <section class="faq-hero">
+    <div class="container animate-on-scroll fade-up">
+      <h1 class="hero-heading">How can we help?</h1>
+      <div class="search-bar">
+        <input type="text" placeholder="Search questions...">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Accordion -->
+  <section class="container faq-container">
+    <h2 class="section-heading text-center animate-on-scroll split-text" style="margin-bottom:2rem;">Popular Questions</h2>
+    <div class="faq-item active animate-on-scroll fade-up" onclick="this.classList.toggle('active')">
+      <div class="faq-head">How long does an interior project take? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-body">Depending on size and prep needed, a standard room takes 1-2 days. Entire houses usually take 1-2 weeks.</div>
+    </div>
+    <div class="faq-item animate-on-scroll fade-up d-100" onclick="this.classList.toggle('active')">
+      <div class="faq-head">Do I need to move furniture? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-body">We ask you to move fragile items. Our team moves heavy furniture to the center and covers it with plastic.</div>
+    </div>
+    <div class="faq-item animate-on-scroll fade-up d-200" onclick="this.classList.toggle('active')">
+      <div class="faq-head">What does the warranty cover? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-body">It covers peeling, blistering, or chipping due to defective workmanship for up to 5 years.</div>
+    </div>
+  </section>
+
+  <!-- 3. Info Cards -->
+  <section class="section-padding" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="info-grid animate-on-scroll fade-up">
+        <div class="info-card">
+          <i class="fas fa-life-ring info-icon"></i>
+          <h3 style="margin-bottom:1rem;">Support 24/7</h3>
+          <p class="text-muted">Our dedicated team is always ready to answer your maintenance queries.</p>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-file-invoice-dollar info-icon"></i>
+          <h3 style="margin-bottom:1rem;">Billing Questions</h3>
+          <p class="text-muted">Transparent invoicing with multiple payment options accepted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="back-to-top icon-btn" style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i class="fas fa-arrow-up"></i></button>
+  <style>
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

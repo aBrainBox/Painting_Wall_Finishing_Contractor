@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Coming Soon | Paintora</title>
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    .coming-page { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg-alt); }
+    .coming-content { max-width: 600px; padding: 2rem; }
+  </style>
+</head>
+<body>
+  <section class="coming-page">
+    <div class="coming-content animate-on-scroll blur-reveal">
+      <h1 class="hero-heading" style="margin-bottom:1rem;">Masterpiece in Progress</h1>
+      <p class="text-muted" style="font-size:1.125rem; margin-bottom:2rem;">We are mixing the perfect colors. Something extraordinary is launching soon.</p>
+      <a href="index.html" class="btn btn-primary ripple">Return Home</a>
+    </div>
+  </section>
+  <button class="back-to-top icon-btn" style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i class="fas fa-arrow-up"></i></button>
+  <style>
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

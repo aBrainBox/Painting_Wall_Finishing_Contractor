@@ -1,0 +1,154 @@
+/* Premium Animations for Paintora */
+
+/* Initial state for scroll-triggered elements */
+.animate-on-scroll {
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 1. Fade Up */
+.fade-up.is-visible { animation: fadeUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Fade Left */
+.fade-left.is-visible { animation: fadeLeft 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+@keyframes fadeLeft {
+  0% { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+body.rtl .fade-left.is-visible { animation: fadeRight 0.8s forwards; } /* Flips logically in RTL */
+
+/* 3. Fade Right */
+.fade-right.is-visible { animation: fadeRight 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+@keyframes fadeRight {
+  0% { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+body.rtl .fade-right.is-visible { animation: fadeLeft 0.8s forwards; } /* Flips logically in RTL */
+
+/* 4. Blur Reveal */
+.blur-reveal.is-visible { animation: blurReveal 1s ease-out forwards; }
+@keyframes blurReveal {
+  0% { opacity: 0; filter: blur(20px); transform: scale(0.95); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+/* 5. Zoom */
+.zoom-in.is-visible { animation: zoomIn 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+@keyframes zoomIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 6. Rotate Reveal */
+.rotate-reveal.is-visible { animation: rotateReveal 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+@keyframes rotateReveal {
+  0% { opacity: 0; transform: rotate(10deg) translateY(40px); }
+  100% { opacity: 1; transform: rotate(0) translateY(0); }
+}
+
+/* 7. Image Reveal (Swipe effect) */
+.img-reveal { position: relative; overflow: hidden; }
+.img-reveal::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--primary-color); transform-origin: left; z-index: 10;
+}
+.img-reveal.is-visible::after { animation: swipeReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+@keyframes swipeReveal {
+  0% { transform: scaleX(1); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+body.rtl .img-reveal::after { transform-origin: right; }
+body.rtl .img-reveal.is-visible::after { animation: swipeRevealRtl 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+@keyframes swipeRevealRtl {
+  0% { transform: scaleX(1); transform-origin: right; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  100% { transform: scaleX(0); transform-origin: left; }
+}
+.img-reveal.is-visible img { animation: zoomOutBg 1.5s ease forwards; }
+@keyframes zoomOutBg { 0% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* 8. Floating (Continuous) */
+.floating { animation: float 6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* 9. Glass Hover */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1); transition: var(--transition-smooth);
+}
+body.dark-mode .glass-card { background: rgba(11, 15, 25, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); }
+.glass-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: rgba(255, 255, 255, 0.2); }
+
+/* 10. Gradient Animation (Continuous) */
+.gradient-bg-animate {
+  background: linear-gradient(-45deg, #2563eb, #3b82f6, #f97316, #c2410c);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 11. Split Text Reveal */
+.split-line { overflow: hidden; display: block; }
+.split-line span { display: block; transform: translateY(100%); opacity: 0; }
+.split-text.is-visible .split-line span {
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+@keyframes slideUp {
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 12. Ripple Effect (Click/Hover) */
+.ripple { position: relative; overflow: hidden; transform: translate3d(0, 0, 0); }
+.ripple::after {
+  content: ""; display: block; position: absolute; width: 100%; height: 100%;
+  top: 0; left: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+  background-repeat: no-repeat; background-position: 50%;
+  transform: scale(10, 10); opacity: 0; transition: transform .5s, opacity 1s;
+}
+.ripple:active::after { transform: scale(0, 0); opacity: .3; transition: 0s; }
+
+/* 13. Blob Morphing */
+.blob-shape {
+  animation: morphBlob 8s ease-in-out infinite alternate;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+@keyframes morphBlob {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* 14. SVG Path Draw */
+.svg-draw path {
+  stroke-dasharray: 1000; stroke-dashoffset: 1000;
+}
+.svg-draw.is-visible path {
+  animation: drawPath 2s ease forwards;
+}
+@keyframes drawPath {
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Delay Utils */
+.d-100 { transition-delay: 100ms !important; animation-delay: 100ms !important; }
+.d-200 { transition-delay: 200ms !important; animation-delay: 200ms !important; }
+.d-300 { transition-delay: 300ms !important; animation-delay: 300ms !important; }
+.d-400 { transition-delay: 400ms !important; animation-delay: 400ms !important; }

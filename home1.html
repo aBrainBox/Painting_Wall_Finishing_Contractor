@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paintora | Premium Painting Contractor</title>
+  <meta name="description" content="Luxury painting and wall finishing contractor.">
+  <link rel="icon" href="assets/images/paintora_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Premium Hero Section */
+    .hero-split {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg-alt);
+      padding-top: 100px;
+    }
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-left {
+      flex: 1;
+      max-width: 600px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(37, 99, 235, 0.2);
+      color: #60a5fa;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+    }
+    
+    .hero-heading { margin-bottom: 1.5rem; color: var(--text-main); }
+    .hero-desc { font-size: clamp(1rem, 1.2vw, 1.125rem); color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.7; }
+    
+    .hero-ctas { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    
+    .trust-badges {
+      display: flex;
+      gap: 2rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 1rem; }
+    .trust-item-icon { font-size: 2rem; color: var(--accent-color); }
+    .trust-item-text strong { display: block; font-size: 1.25rem; font-family: var(--font-heading); color: var(--text-main); }
+    .trust-item-text span { font-size: 0.875rem; color: var(--text-muted); }
+
+    .hero-right {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-img-wrapper {
+      position: relative;
+      width: 45%;
+      min-width: 350px;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-premium);
+      z-index: 2;
+    }
+    .hero-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    
+    /* Decorative Elements */
+    .deco-blob { position: absolute; width: 300px; height: 300px; background: var(--brand-gradient); filter: blur(60px); opacity: 0.3; z-index: 1; border-radius: 50%; }
+    .deco-blob-1 { top: -50px; right: -50px; }
+    .deco-blob-2 { bottom: -50px; left: -50px; background: #f97316; }
+    
+    .deco-glass-card {
+      position: absolute; bottom: 40px; right: -40px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3); padding: 1rem; border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hover); z-index: 3; display: flex; align-items: center; gap: 1rem;
+    }
+    body.dark-mode .deco-glass-card { background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.1); }
+    .color-swatch { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    
+    .deco-splash { position: absolute; top: 20px; left: -30px; font-size: 3rem; color: var(--accent-color); z-index: 3; opacity: 0.8; }
+
+    @media(max-width: 992px) {
+      .hero-container { flex-direction: column; text-align: center; }
+      .hero-left { margin: 0 auto; }
+      .hero-ctas, .trust-badges { justify-content: center; }
+      .deco-glass-card { right: 20px; bottom: 20px; }
+    }
+    @media(max-width: 576px) {
+      .hero-img-wrapper { min-width: 100%; width: 100%; }
+      .deco-glass-card { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Additional Sections Styles */
+    /* Services Card Grid */
+    .services-section { background: var(--bg-alt); position: relative; overflow: hidden; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 4rem; }
+    .service-card-item {
+      padding: 3rem 2rem; text-align: center; border-radius: var(--radius-md);
+      position: relative; overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      transition: var(--transition-smooth);
+    }
+    .service-card-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-premium);
+      border-color: var(--primary-color);
+    }
+    .service-icon-wrap {
+      width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%;
+      background: rgba(37, 99, 235, 0.1); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--primary-color); transition: var(--transition-smooth);
+    }
+    .service-card-item:hover .service-icon-wrap { background: var(--primary-color); color: #fff; transform: scale(1.1); }
+
+    /* Why Choose Us - Animated Metrics */
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media(max-width: 576px) { .metrics-grid { grid-template-columns: 1fr; } }
+    .metric-card {
+      background: var(--bg-color); padding: 2.5rem; border-radius: var(--radius-md);
+      border: 1px solid var(--border-color); box-shadow: var(--shadow-premium);
+    }
+    .metric-number { font-size: 3.5rem; font-family: var(--font-hero); color: var(--accent-color); font-weight: 800; line-height: 1; margin-bottom: 1rem; }
+
+    /* Testimonials Grid */
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 4rem; }
+    .testi-item { background: var(--card-bg); padding: 2.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.03); display: flex; flex-direction: column; transition: var(--transition-smooth); }
+    .testi-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-premium); border-color: var(--primary-color); }
+
+    /* CTA Section */
+    .cta-premium {
+      background: url('https://loremflickr.com/1920/1080/abstract,paint?lock=110') center/cover fixed;
+      position: relative; text-align: center; color: #fff; padding: 6rem 0;
+    }
+    .cta-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 15, 25, 0.85); backdrop-filter: blur(5px); }
+    .cta-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/paintora_logo.svg" alt="Paintora Logo" class="brand-logo">
+        <span class="brand-name">Paintora</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a><a href="home2.html">Home 2</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn rtl-toggle" title="Toggle RTL"><i class="fas fa-left-right"></i></button>
+        <a href="signup.html" class="btn btn-primary ripple" style="padding: 0.5rem 1.25rem;">Signup</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero-split">
+    <div class="container hero-container">
+      <div class="hero-left">
+        <div class="hero-badge animate-on-scroll fade-up">#1 Premium Painting Service</div>
+        <h1 class="hero-heading animate-on-scroll fade-right d-100">Elevate Your Space<br>With Masterful Color.</h1>
+        <p class="hero-desc animate-on-scroll fade-up d-200">
+          Transform your residential or commercial property with luxury wall finishes, meticulous prep work, and an eye for perfection. Experience painting reimagined.
+        </p>
+        <div class="hero-ctas animate-on-scroll fade-up d-300">
+          <a href="projects.html" class="btn btn-primary ripple">View Portfolio</a>
+          <a href="contact.html" class="btn btn-outline">Request Quote</a>
+        </div>
+        <div class="trust-badges animate-on-scroll fade-up d-400">
+          <div class="trust-item">
+            <i class="fab fa-google trust-item-icon"></i>
+            <div class="trust-item-text"><strong>4.9/5</strong><span>Google Reviews</span></div>
+          </div>
+          <div class="trust-item">
+            <i class="fas fa-award trust-item-icon"></i>
+            <div class="trust-item-text"><strong>15+ Years</strong><span>Excellence</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-right animate-on-scroll zoom-in d-200">
+        <div class="deco-blob deco-blob-1 blob-shape"></div>
+        <div class="deco-blob deco-blob-2 blob-shape"></div>
+        
+        <div class="hero-img-wrapper">
+          <img src="https://loremflickr.com/800/1000/luxury,interior?lock=111" alt="Premium Painting">
+        </div>
+        
+        <i class="fas fa-paint-brush deco-splash floating"></i>
+        
+        <div class="deco-glass-card floating" style="animation-delay: 1s;">
+          <div class="color-swatch" style="background: #0f172a;"></div>
+          <div class="color-swatch" style="background: #3b82f6;"></div>
+          <div class="color-swatch" style="background: #f97316;"></div>
+          <div class="color-swatch" style="background: #e2e8f0;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Services Glass Grid -->
+  <section class="services-section section-padding">
+    <div class="container">
+      <div class="text-center animate-on-scroll split-text">
+        <h2 class="section-heading">Our Expertise</h2>
+        <p class="text-muted" style="max-width: 600px; margin: 1rem auto 0;">Comprehensive solutions for spaces that demand the highest level of detail.</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card-item animate-on-scroll fade-up">
+          <div class="service-icon-wrap"><i class="fas fa-home"></i></div>
+          <h3 class="card-heading">Residential Painting</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Complete interior and exterior transformations using premium low-VOC paints.</p>
+        </div>
+        <div class="service-card-item animate-on-scroll fade-up d-100">
+          <div class="service-icon-wrap"><i class="fas fa-building"></i></div>
+          <h3 class="card-heading">Commercial Projects</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Efficient, after-hours painting services designed to minimize business disruption.</p>
+        </div>
+        <div class="service-card-item animate-on-scroll fade-up d-200">
+          <div class="service-icon-wrap"><i class="fas fa-paint-roller"></i></div>
+          <h3 class="card-heading">Luxury Textures</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Venetian plaster, faux finishes, and custom artisan techniques for statement walls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Why Choose Us -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="display:flex; gap:4rem; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:min(100%, 400px);">
+          <h2 class="section-heading animate-on-scroll fade-right">Setting the Standard in Wall Finishing</h2>
+          <p class="text-muted animate-on-scroll fade-right d-100" style="margin: 1.5rem 0;">We don't just paint walls; we engineer atmospheres. Every project begins with rigorous surface preparation and ends with a flawless, durable finish.</p>
+          <ul style="margin-bottom: 2rem; list-style:none;" class="animate-on-scroll fade-right d-200">
+            <li style="margin-bottom: 1rem; display:flex; gap:1rem; align-items:center;">
+              <i class="fas fa-check-circle" style="color:var(--accent-color); font-size:1.5rem;"></i> Impeccable Site Cleanup
+            </li>
+            <li style="margin-bottom: 1rem; display:flex; gap:1rem; align-items:center;">
+              <i class="fas fa-check-circle" style="color:var(--accent-color); font-size:1.5rem;"></i> Premium Materials Only
+            </li>
+            <li style="margin-bottom: 1rem; display:flex; gap:1rem; align-items:center;">
+              <i class="fas fa-check-circle" style="color:var(--accent-color); font-size:1.5rem;"></i> Fully Licensed & Insured
+            </li>
+          </ul>
+        </div>
+        <div class="metrics-grid" style="flex:1; min-width:min(100%, 400px);">
+          <div class="metric-card animate-on-scroll zoom-in">
+            <div class="metric-number">2.5k</div>
+            <h4 style="margin:0;">Projects Done</h4>
+          </div>
+          <div class="metric-card animate-on-scroll zoom-in d-100">
+            <div class="metric-number">100%</div>
+            <h4 style="margin:0;">Satisfaction</h4>
+          </div>
+          <div class="metric-card animate-on-scroll zoom-in d-200">
+            <div class="metric-number">15+</div>
+            <h4 style="margin:0;">Master Painters</h4>
+          </div>
+          <div class="metric-card animate-on-scroll zoom-in d-300">
+            <div class="metric-number">5yr</div>
+            <h4 style="margin:0;">Warranty</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section-padding" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="text-center animate-on-scroll fade-up">
+        <h2 class="section-heading">Featured Masterpieces</h2>
+        <p class="text-muted" style="margin-bottom: 3rem;">A glimpse into our recent luxury finishing projects.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <div class="animate-on-scroll zoom-in" style="position:relative; overflow:hidden; border-radius:var(--radius-md); aspect-ratio:4/3; box-shadow:var(--shadow-premium);">
+          <img src="https://loremflickr.com/800/600/luxury,livingroom?lock=120" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s;" alt="Project 1" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div class="animate-on-scroll zoom-in d-100" style="position:relative; overflow:hidden; border-radius:var(--radius-md); aspect-ratio:4/3; box-shadow:var(--shadow-premium);">
+          <img src="https://loremflickr.com/800/600/luxury,bedroom?lock=121" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s;" alt="Project 2" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div class="animate-on-scroll zoom-in d-200" style="position:relative; overflow:hidden; border-radius:var(--radius-md); aspect-ratio:4/3; box-shadow:var(--shadow-premium);">
+          <img src="https://loremflickr.com/800/600/luxury,exterior?lock=122" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s;" alt="Project 3" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+      <div class="text-center animate-on-scroll fade-up" style="margin-top: 3rem;">
+        <a href="projects.html" class="btn btn-outline">View Full Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Process -->
+  <section class="section-padding" style="padding-top: 2rem;">
+    <div class="container" style="display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: min(100%, 400px);" class="animate-on-scroll fade-right">
+        <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-premium); max-width: 450px; margin: 0 auto;">
+          <img src="https://loremflickr.com/800/1000/painter,working?lock=140" style="width:100%; aspect-ratio: 4/5; object-fit:cover;" alt="Our Process">
+          <div style="position: absolute; bottom: 20px; left: 20px; background: var(--card-bg); padding: 1.5rem; border-radius: var(--radius-sm); box-shadow: var(--shadow-hover); font-weight: bold; border-left: 4px solid var(--primary-color);">
+            "Precision in every stroke."
+          </div>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: min(100%, 400px);">
+        <h2 class="section-heading animate-on-scroll fade-left">Our Proven Process</h2>
+        <p class="text-muted animate-on-scroll fade-left d-100" style="margin-bottom: 2.5rem;">We ensure a seamless experience from the initial consultation to the final walkthrough, prioritizing your comfort and the project's perfection.</p>
+        
+        <div class="animate-on-scroll fade-left d-200" style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
+          <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.25rem; flex-shrink: 0;">1</div>
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">Consultation & Quote</h4>
+            <p class="text-muted" style="font-size: 0.95rem;">Detailed on-site assessment and a transparent, itemized proposal.</p>
+          </div>
+        </div>
+        
+        <div class="animate-on-scroll fade-left d-300" style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
+          <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.25rem; flex-shrink: 0;">2</div>
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">Meticulous Prep</h4>
+            <p class="text-muted" style="font-size: 0.95rem;">We cover floors, tape edges, and repair surface flaws before opening a single paint can.</p>
+          </div>
+        </div>
+        
+        <div class="animate-on-scroll fade-left d-400" style="display: flex; gap: 1.5rem;">
+          <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.25rem; flex-shrink: 0;">3</div>
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">Masterful Application</h4>
+            <p class="text-muted" style="font-size: 0.95rem;">Applying premium finishes with expert techniques for a flawless, durable result.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Testimonials Grid -->
+  <section class="section-padding" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="text-center animate-on-scroll blur-reveal">
+        <h2 class="section-heading">Client Experiences</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-item animate-on-scroll fade-up">
+          <div style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-muted" style="margin-bottom: 2rem; flex-grow: 1;">"An absolute masterclass in professionalism. They transformed our entire corporate office over the weekend. Highly recommended."</p>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" style="width:50px; height:50px; border-radius:50%;" alt="Client">
+            <div><h5 style="margin:0;">Sarah Jenkins</h5><span style="font-size:0.875rem; color:var(--text-muted);">CEO, TechCorp</span></div>
+          </div>
+        </div>
+        <div class="testi-item animate-on-scroll fade-up d-100">
+          <div style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-muted" style="margin-bottom: 2rem; flex-grow: 1;">"The Venetian plaster in our dining room is stunning. Paintora is on another level."</p>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:50px; height:50px; border-radius:50%;" alt="Client">
+            <div><h5 style="margin:0;">Michael R.</h5><span style="font-size:0.875rem; color:var(--text-muted);">Homeowner</span></div>
+          </div>
+        </div>
+        <div class="testi-item animate-on-scroll fade-up d-200">
+          <div style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-muted" style="margin-bottom: 2rem; flex-grow: 1;">"Immaculate prep work. They covered every inch of furniture and left the place cleaner than they found it."</p>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" style="width:50px; height:50px; border-radius:50%;" alt="Client">
+            <div><h5 style="margin:0;">Elena V.</h5><span style="font-size:0.875rem; color:var(--text-muted);">Interior Designer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CTA Section -->
+  <section class="cta-premium">
+    <div class="cta-overlay"></div>
+    <div class="container cta-content animate-on-scroll rotate-reveal">
+      <h2 class="hero-heading" style="color:#fff;">Ready to Redefine Your Space?</h2>
+      <p style="font-size:1.25rem; color:rgba(255,255,255,0.8); margin: 2rem 0 3rem;">Schedule a free color consultation and detailed estimate today.</p>
+      <a href="contact.html" class="btn btn-primary ripple" style="font-size:1.25rem; padding: 1.25rem 3rem;">Get Your Free Quote</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="premium-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 1.5rem;">
+          <img src="assets/images/paintora_logo.svg" alt="Logo" class="brand-logo">
+          <span class="brand-name">Paintora</span>
+        </a>
+        <p class="footer-text">The premier luxury painting and wall finishing contractor, dedicated to absolute perfection and client satisfaction.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-houzz"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Interior Painting</a></li>
+          <li><a href="services.html">Exterior Painting</a></li>
+          <li><a href="services.html">Commercial</a></li>
+          <li><a href="services.html">Faux Finishes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Newsletter</h4>
+        <p class="footer-text" style="font-size:0.875rem;">Get design inspiration and maintenance tips.</p>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Email Address">
+          <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>&copy; 2026 Paintora Luxury Contractors. All rights reserved.</span>
+        <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" style="color:var(--text-muted); font-size:1.25rem; transition:var(--transition-smooth);" onmouseover="this.style.color='var(--primary-color)'" onmouseout="this.style.color='var(--text-muted)'" title="Back to Top">
+          <i class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top icon-btn" style="position:fixed; bottom:20px; right:20px; z-index:100; opacity:0; pointer-events:none; transition:var(--transition-smooth); background:var(--primary-color); color:#fff;"><i class="fas fa-arrow-up"></i></button>
+  
+  <style>
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  </style>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
