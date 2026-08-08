@@ -306,6 +306,12 @@
       padding: 2rem;
     }
 
+    .h-scroll-overlay span {
+      display: block;
+      min-height: 3rem;
+      margin-top: 0.25rem;
+    }
+
     /* 6. Floating Glass CTA */
     .cta-float-wrapper {
       position: relative;
@@ -382,7 +388,7 @@
     </div>
     <div class="hero-immersive-content animate-on-scroll zoom-in d-400">
       <div
-        style="font-size:1rem; text-transform:uppercase; letter-spacing:4px; margin-bottom:1rem; color:var(--accent-color);">
+        style="font-size:1rem; text-transform:uppercase; letter-spacing:4px; margin-bottom:1rem; color:#fff; font-weight:600;">
         Bespoke Finishes</div>
       <h1 class="hero-heading" style="color:#fff;">The Art of Living Beautifully.</h1>
       <p style="font-size:1.25rem; color:rgba(255,255,255,0.8); margin-bottom:2.5rem;">Curated color palettes and
@@ -427,7 +433,7 @@
   </section>
 
   <!-- 3. Circular Progress Rings -->
-  <section class="rings-section section-padding">
+  <section class="rings-section" style="padding: 2rem 0;">
     <div class="container">
       <div class="text-center animate-on-scroll split-text">
         <h2 class="section-heading">Excellence by the Numbers</h2>
@@ -491,6 +497,9 @@
         <h2 class="section-heading">Our Proven Methodology</h2>
         <p class="text-muted">A systematic approach ensuring perfection from the first drop of paint to the final
           walkthrough.</p>
+        <div style="margin-top: 2.5rem; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-premium);">
+          <img src="assets/images/methodology_painter.png" alt="Professional painter working" style="width: 100%; height: auto; object-fit: cover; aspect-ratio: 4/3; display: block;">
+        </div>
       </div>
       <div class="timeline-scroll">
         <div class="tl-node animate-on-scroll fade-left">

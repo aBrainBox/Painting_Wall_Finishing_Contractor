@@ -13,8 +13,12 @@
     .gal-hero {
       padding: 150px 0 5rem;
       text-align: center;
-      background: var(--bg-alt);
+      background: url('https://loremflickr.com/1920/1080/gallery,art?lock=501') center/cover;
+      position: relative;
+      color: #fff;
     }
+    .gal-hero-overlay { position: absolute; inset: 0; background: rgba(11, 15, 25, 0.7); }
+    .gal-hero-content { position: relative; z-index: 2; }
 
     /* 2. Category Filter (Sticky) */
     .gal-filter {
@@ -86,6 +90,11 @@
       transition: transform 0.6s;
     }
 
+    .gal-item:not(:first-child) img {
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
     .gal-item:hover img {
       transform: scale(1.05);
     }
@@ -116,52 +125,7 @@
       transform: scale(1);
     }
 
-    /* 4. Video Tour */
-    .video-tour {
-      background: #0b0f19;
-      padding: 6rem 0;
-      color: #fff;
-      text-align: center;
-    }
 
-    .vid-wrapper {
-      max-width: 900px;
-      margin: 3rem auto 0;
-      position: relative;
-      aspect-ratio: 16/9;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .vid-bg {
-      position: absolute;
-      inset: 0;
-      background: url('https://loremflickr.com/1920/1080/interior,video?lock=610') center/cover;
-      filter: brightness(0.6);
-    }
-
-    .vid-play {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 80px;
-      height: 80px;
-      background: var(--brand-gradient);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      cursor: pointer;
-      transition: transform 0.3s;
-      box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.1);
-    }
-
-    .vid-play:hover {
-      transform: translate(-50%, -50%) scale(1.1);
-    }
 
     /* 5. Minimal CTA */
     .gal-cta {
@@ -183,9 +147,10 @@
 
   <!-- 1. Hero -->
   <section class="gal-hero">
-    <div class="container animate-on-scroll fade-up">
-      <h1 class="hero-heading">Visual Inspiration</h1>
-      <p class="text-muted" style="max-width:600px; margin: 1rem auto 0;">Explore our diverse portfolio of luxury
+    <div class="gal-hero-overlay"></div>
+    <div class="container gal-hero-content animate-on-scroll fade-up">
+      <h1 class="hero-heading" style="color:#fff;">Visual Inspiration</h1>
+      <p style="max-width:600px; margin: 1rem auto 0; color: rgba(255,255,255,0.8);">Explore our diverse portfolio of luxury
         painting and finishing projects.</p>
     </div>
   </section>
@@ -225,17 +190,7 @@
     </div>
   </section>
 
-  <!-- 4. Video Tour -->
-  <section class="video-tour">
-    <div class="container">
-      <h2 class="section-heading animate-on-scroll split-text">Behind the Brush</h2>
-      <p style="opacity:0.8; margin-top:1rem;">Watch our master painters in action.</p>
-      <div class="vid-wrapper animate-on-scroll fade-up">
-        <div class="vid-bg"></div>
-        <div class="vid-play"><i class="fas fa-play"></i></div>
-      </div>
-    </div>
-  </section>
+
 
   <!-- 5. Minimal CTA -->
   <section class="gal-cta container animate-on-scroll fade-up">

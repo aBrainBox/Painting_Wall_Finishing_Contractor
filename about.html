@@ -88,13 +88,16 @@
     }
 
     .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 2rem;
       margin-top: 3rem;
     }
 
     .value-card {
+      flex: 1 1 300px;
+      max-width: 400px;
       background: var(--card-bg);
       padding: 3rem 2rem;
       border-radius: var(--radius-md);
@@ -121,13 +124,16 @@
     }
 
     .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 3rem;
       margin-top: 4rem;
     }
 
     .team-card {
+      flex: 1 1 300px;
+      max-width: 400px;
       position: relative;
     }
 

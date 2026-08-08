@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* 1. Services Hero (Half-Screen Graphic) */
-    .serv-hero { height: 60vh; background: var(--bg-color); display: flex; align-items: center; justify-content: center; text-align: center; margin-top: 80px; position: relative; overflow: hidden; }
+    .serv-hero { height: 60vh; background: url('https://images.pexels.com/photos/14318813/pexels-photo-14318813.jpeg') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; margin-top: 80px; position: relative; overflow: hidden; color: #fff; }
+    .serv-hero-overlay { position: absolute; inset: 0; background: rgba(11, 15, 25, 0.7); }
     .serv-hero-text { position: relative; z-index: 2; }
-    .serv-hero-blob { position: absolute; right: -10%; top: -20%; width: 50%; height: 140%; background: var(--brand-gradient); filter: blur(100px); opacity: 0.2; }
+    .serv-hero-blob { display: none; }
 
     /* 2. Detailed Service (Zig Zag Layout) */
     .zigzag-row { display: flex; gap: 4rem; align-items: center; margin-bottom: 6rem; }
@@ -32,7 +33,11 @@
 
     /* 4. Consultation Banner (Floating Box) */
     .consult-banner { margin: 6rem auto; max-width: 1000px; background: var(--brand-gradient); color: #fff; padding: 4rem; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-hover); }
-    @media(max-width: 768px) { .consult-banner { flex-direction: column; text-align: center; gap: 2rem; padding: 2rem; } }
+    @media(max-width: 768px) { 
+      .consult-banner { flex-direction: column; text-align: center; gap: 2rem; padding: 2rem; } 
+      .tech-grid { flex-direction: column; overflow-x: visible; padding-bottom: 0; }
+      .tech-card { min-width: auto; }
+    }
 
     /* 5. FAQ Preview Accordion */
     .serv-faq { max-width: 800px; margin: 0 auto; }
@@ -50,9 +55,10 @@
 
   <!-- 1. Hero -->
   <section class="serv-hero">
+    <div class="serv-hero-overlay"></div>
     <div class="serv-hero-blob blob-shape"></div>
     <div class="container serv-hero-text animate-on-scroll fade-up">
-      <h1 class="hero-heading">Services Tailored<br>To Perfection.</h1>
+      <h1 class="hero-heading" style="color:#fff;">Services Tailored<br>To Perfection.</h1>
     </div>
   </section>
 
@@ -132,6 +138,18 @@
       <div class="sf-item" onclick="this.classList.toggle('active')">
         <div class="sf-head">Are your paints safe for pets and children? <i class="fas fa-chevron-down"></i></div>
         <div class="sf-body">Absolutely. We highly recommend and primarily use Zero-VOC paints which emit no harmful fumes.</div>
+      </div>
+      <div class="sf-item" onclick="this.classList.toggle('active')">
+        <div class="sf-head">How long does a typical interior painting project take? <i class="fas fa-chevron-down"></i></div>
+        <div class="sf-body">Project timelines vary based on the scope, but a standard room typically takes 1-2 days from prep to final cleanup. We always provide a detailed schedule before starting.</div>
+      </div>
+      <div class="sf-item" onclick="this.classList.toggle('active')">
+        <div class="sf-head">Do I need to move my furniture before you arrive? <i class="fas fa-chevron-down"></i></div>
+        <div class="sf-body">We handle the heavy lifting! Our team will carefully move your furniture to the center of the room and protect it with heavy-duty plastic sheeting and drop cloths.</div>
+      </div>
+      <div class="sf-item" onclick="this.classList.toggle('active')">
+        <div class="sf-head">Do you offer a warranty on your painting services? <i class="fas fa-chevron-down"></i></div>
+        <div class="sf-body">Yes, we stand behind our craftsmanship. We offer a 3-year comprehensive warranty on all interior and exterior painting services against peeling and blistering.</div>
       </div>
     </div>
   </section>

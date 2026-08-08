@@ -9,11 +9,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* 1. Pricing Hero */
-    .pr-hero { padding: 150px 0 5rem; text-align: center; }
+    .pr-hero { padding: 150px 0 5rem; text-align: center; background: url('https://loremflickr.com/1920/1080/calculator,desk?lock=601') center/cover; position: relative; color: #fff; }
+    .pr-hero-overlay { position: absolute; inset: 0; background: rgba(11, 15, 25, 0.7); }
+    .pr-hero-content { position: relative; z-index: 2; }
     
     /* 2 & 3. Pricing Tables (Grid) */
-    .pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 4rem; }
-    .pr-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; position: relative; transition: var(--transition-smooth); }
+    .pr-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 4rem; }
+    .pr-card { flex: 1 1 300px; max-width: 400px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; position: relative; transition: var(--transition-smooth); }
     .pr-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: var(--primary-color); }
     .pr-card.featured { background: var(--bg-alt); border: 2px solid var(--primary-color); }
     .pr-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--brand-gradient); color: #fff; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.875rem; }
@@ -38,9 +40,10 @@
 
   <!-- 1. Hero -->
   <section class="pr-hero">
-    <div class="container animate-on-scroll fade-up">
-      <h1 class="hero-heading">Transparent Value</h1>
-      <p class="text-muted" style="max-width:600px; margin: 1rem auto 0;">Premium quality at competitive rates. No hidden fees.</p>
+    <div class="pr-hero-overlay"></div>
+    <div class="container pr-hero-content animate-on-scroll fade-up">
+      <h1 class="hero-heading" style="color:#fff;">Transparent Value</h1>
+      <p style="max-width:600px; margin: 1rem auto 0; color: rgba(255,255,255,0.8);">Premium quality at competitive rates. No hidden fees.</p>
     </div>
   </section>
 

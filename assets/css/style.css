@@ -191,7 +191,7 @@ body.rtl .nav-links a::after { left: auto; right: 0; }
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
   }
   .nav-links.active { display: flex; }
-  .mobile-only-btn { display: block !important; margin-top: 1rem; text-align: center; width: 100%; }
+  .mobile-only-btn { display: block !important; margin: 1rem auto 0; text-align: center; width: 100%; max-width: 300px; }
   .header-actions .btn { display: none; }
   .mobile-toggle { display: block; }
 }
