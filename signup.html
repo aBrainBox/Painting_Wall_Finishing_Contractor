@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,24 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Apply theme & RTL immediately to prevent flash -->
+  <script>
+    (function() {
+      var theme = localStorage.getItem('paintora-theme');
+      var rtl   = localStorage.getItem('paintora-rtl');
+      var html  = document.documentElement;
+      if (theme === 'dark') {
+        document.write('<' + 'style>body{background:#0b0f19;color:#fff}<' + '/style>');
+        html.setAttribute('data-theme', 'dark');
+      } else {
+        html.setAttribute('data-theme', 'light');
+      }
+      if (rtl === 'true') {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+      }
+    })();
+  </script>
   <style>
     .auth-page {
       min-height: 100vh;
@@ -71,6 +89,7 @@
     
     .auth-footer { margin-top: 2rem; font-size: 0.875rem; color: var(--text-main); }
     .auth-footer a { color: var(--primary-color); font-weight: 600; margin-left: 0.5rem; }
+    body.rtl .auth-footer a { margin-left: 0; margin-right: 0.5rem; }
     
     /* Animated abstract blob behind card */
     .blob-bg {
@@ -102,7 +121,7 @@
     <div class="auth-overlay"></div>
     <div class="blob-bg blob-shape"></div>
     
-    <div class="auth-card animate-on-scroll zoom-in">
+    <div class="auth-card animate-on-scroll zoom-in is-visible">
       <a href="index.html" class="auth-brand">
         <div class="auth-logo">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">

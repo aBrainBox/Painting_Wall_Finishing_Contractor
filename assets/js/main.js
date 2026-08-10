@@ -3,12 +3,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Theme Toggle Logic
   const themeToggles = document.querySelectorAll('.theme-toggle');
   const body = document.body;
+  const html = document.documentElement;
   const savedTheme = localStorage.getItem('paintora-theme');
 
   if (savedTheme === 'dark') {
     body.classList.add('dark-mode');
+    html.setAttribute('data-theme', 'dark');
     updateThemeIcons('dark');
   } else {
+    html.setAttribute('data-theme', 'light');
     updateThemeIcons('light');
   }
 
@@ -17,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       body.classList.toggle('dark-mode');
       const isDark = body.classList.contains('dark-mode');
       localStorage.setItem('paintora-theme', isDark ? 'dark' : 'light');
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
       updateThemeIcons(isDark ? 'dark' : 'light');
     });
   });
@@ -31,14 +35,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const rtlToggles = document.querySelectorAll('.rtl-toggle');
   const savedRTL = localStorage.getItem('paintora-rtl');
 
-  if (savedRTL === 'true') {
-    body.classList.add('rtl');
+  function applyRTL(isRTL) {
+    if (isRTL) {
+      body.classList.add('rtl');
+      html.setAttribute('dir', 'rtl');
+      html.setAttribute('lang', 'ar');
+    } else {
+      body.classList.remove('rtl');
+      html.setAttribute('dir', 'ltr');
+      html.setAttribute('lang', 'en');
+    }
   }
+
+  // Apply saved RTL state on page load
+  applyRTL(savedRTL === 'true');
 
   rtlToggles.forEach(toggle => {
     toggle.addEventListener('click', () => {
-      body.classList.toggle('rtl');
-      localStorage.setItem('paintora-rtl', body.classList.contains('rtl'));
+      const willBeRTL = !body.classList.contains('rtl');
+      applyRTL(willBeRTL);
+      localStorage.setItem('paintora-rtl', String(willBeRTL));
     });
   });
 
