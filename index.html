@@ -313,9 +313,25 @@
     /* Testimonials Grid */
     .testi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
       margin-top: 4rem;
+    }
+    @media(max-width: 992px) {
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 1rem);
+      }
+    }
+    @media(max-width: 600px) {
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi-item:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+      }
     }
 
     .testi-item {
